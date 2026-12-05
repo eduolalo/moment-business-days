@@ -413,6 +413,21 @@ describe('Moment Business Days', function () {
       var diff = moment('2018-09-04T14:48:46.000Z').businessDiff(moment('2018-08-30T11:48:46.000Z'));
       expect(diff).to.eql(3);
     });
+    it('should count every business day when both dates are non business days', function () {
+      // Saturday to Saturday
+      expect(moment('2025-05-24').businessDiff(moment('2025-05-31'))).to.eql(5);
+      expect(moment('2025-05-31').businessDiff(moment('2025-05-24'))).to.eql(5);
+    });
+    it('should count the later date when the earlier one is a non business day', function () {
+      // Saturday to Friday, Sunday to Monday
+      expect(moment('2021-02-20').businessDiff(moment('2021-02-26'))).to.eql(5);
+      expect(moment('2021-02-21').businessDiff(moment('2021-02-22'))).to.eql(1);
+    });
+    it('should be zero, not negative, between two consecutive non business days', function () {
+      // Saturday to Sunday
+      expect(moment('2021-02-20').businessDiff(moment('2021-02-21'))).to.eql(0);
+      expect(moment('2021-02-21').businessDiff(moment('2021-02-20'), true)).to.eql(0);
+    });
   });
 
   describe('.monthBusinessWeeks', function () {
