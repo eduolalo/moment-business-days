@@ -74,16 +74,12 @@ moment.fn.businessDiff = function (param, relative) {
     return daysBetween;
   }
 
+  // Count the business days after the earlier date, up to and including the later one
   while (start.isBefore(end, 'day')) {
+    start.add(1, 'day');
     if (start.isBusinessDay()) {
       daysBetween += 1;
     }
-    start.add(1, 'day');
-
-  }
-
-  if (!end.isBusinessDay()) {
-    daysBetween -= 1;
   }
 
   if (relative) {
