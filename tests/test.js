@@ -308,6 +308,23 @@ describe('Moment Business Days', function () {
 
   describe('.businessDiff', function () {
     afterEach(resetLocale);
+    it('should count all working days between two Saturdays', function () {
+      var start = moment('2025-05-24');
+      var end = start.clone().endOf('month');
+      expect(start.businessDiff(end)).to.eql(5);
+      expect(start.businessDiff(end, true)).to.eql(-5);
+      expect(end.businessDiff(start, true)).to.eql(5);
+    });
+    it('should return zero between consecutive weekend days', function () {
+      expect(moment('2025-05-24').businessDiff(moment('2025-05-25'))).to.eql(0);
+    });
+    it('should count only the intervening weekdays when both endpoints are holidays', function () {
+      moment.updateLocale('us', {
+        holidays: ['2025-05-26', '2025-05-30'],
+        holidayFormat: holidayFormat
+      });
+      expect(moment('2025-05-26').businessDiff(moment('2025-05-30'))).to.eql(3);
+    });
     it('should calculate number of business days between dates', function () {
       var diff = moment('2017-05-15').businessDiff(moment('2017-05-08'));
       expect(diff).to.eql(5);
