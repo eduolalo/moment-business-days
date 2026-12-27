@@ -74,6 +74,7 @@ moment.fn.businessDiff = function (param, relative) {
     return daysBetween;
   }
 
+  var startIsBusinessDay = start.isBusinessDay();
   while (start.isBefore(end, 'day')) {
     if (start.isBusinessDay()) {
       daysBetween += 1;
@@ -82,7 +83,8 @@ moment.fn.businessDiff = function (param, relative) {
 
   }
 
-  if (!end.isBusinessDay()) {
+  // Only discount the start day if it was counted in the loop.
+  if (startIsBusinessDay && !end.isBusinessDay()) {
     daysBetween -= 1;
   }
 
